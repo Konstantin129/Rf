@@ -41,7 +41,7 @@ konferencii-rf/
 
 Сайт опубликован на GitHub Pages:
 
-**https://konstantin129.github.io/Democracy/**
+**https://konstantin129.github.io/Rf/**
 
 При изменении кода достаточно сделать коммит и запушить в ветку `main` — сайт пересоберётся автоматически.
 
