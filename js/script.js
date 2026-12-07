@@ -190,6 +190,14 @@ document.addEventListener('DOMContentLoaded', function () {
     closeModal(confirmModal);
   });
 
+  // Крестик — тоже закрываем окно подтверждения
+  var modalCloseConfirm = document.getElementById('modal-close-confirm');
+  if (modalCloseConfirm) {
+    modalCloseConfirm.addEventListener('click', function () {
+      closeModal(confirmModal);
+    });
+  }
+
   // «Отправить» — закрываем подтверждение и показываем успех
   modalConfirm.addEventListener('click', function () {
     closeModal(confirmModal);

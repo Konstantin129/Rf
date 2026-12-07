@@ -23,32 +23,75 @@
 4. **Окно успешной отправки** — подтверждение, что заявка принята, затем форма
    сбрасывается.
 
+## Модуль 3. Оптимизация файлов с помощью PHP и подключение к БД
+
+### Задание 1. Оптимизация файлов с помощью PHP
+
+- Главная страница переведена с HTML на PHP: `index.html` → `index.php`;
+- Создан общий файл `config.php`, в который вынесены шапка и подвал сайта в виде
+  переменных `$header` и `$footer`;
+- Шапка и подвал подключаются в каждую страницу через `require_once 'config.php'`
+  и выводятся как `<?php echo $header; ?>` / `<?php echo $footer; ?>`;
+- В `config.php` вынесены также общие переменные сайта (`$siteName`, `$siteTitle`,
+  `$siteDescription`, `$currentYear`) — их можно менять в одном месте.
+
+### Задание 2. Подключение к базе данных
+
+- В `config.php` добавлены параметры подключения к БД и само подключение через
+  `mysqli_connect` с проверкой ошибок;
+
+```php
+$dbHost     = 'localhost';
+$dbUser     = 'root';
+$dbPassword = '';
+$dbName     = 'konferencii_rf';
+
+$connection = mysqli_connect($dbHost, $dbUser, $dbPassword, $dbName);
+if (!$connection) {
+    die('Ошибка подключения к базе данных.');
+}
+mysqli_set_charset($connection, 'utf8mb4');
+```
+
+- База данных `konferencii_rf` создана в phpMyAdmin (иначе смотрите
+  [phpMyAdmin](https://www.phpmyadmin.net/)).
+
+### Скриншоты
+
+| Сайт на localhost (PHP) | База данных в phpMyAdmin |
+|---|---|
+| ![Сайт](screenshots/site.png) | ![База данных](screenshots/db.png) |
+
 ## Структура проекта
 
 ```
-konferencii-rf/
-├── index.html      — главная страница
+Rf/
+├── config.php      — общие настройки сайта, шапка и подвал (переменные), подключение к БД
+├── index.php       — главная страница (PHP)
 ├── css/
 │   └── style.css   — стили сайта
 ├── js/
 │   └── script.js   — скрипты (модуль 2)
+├── screenshots/
+│   ├── site.png    — скриншот работающего сайта
+│   └── db.png      — скриншот базы данных в phpMyAdmin
 └── README.md
 ```
 
-## Как открыть
+## Как открыть и запустить
 
-Откройте `index.html` в браузере. Серверная часть в рамках модулей 1–2 не требуется.
-
-Сайт опубликован на GitHub Pages:
-
-**https://konstantin129.github.io/Rf/**
-
-При изменении кода достаточно сделать коммит и запушить в ветку `main` — сайт пересоберётся автоматически.
+1. Установите **XAMPP** и скопируйте папку проекта в `C:\xampp\htdocs\Rf`;
+2. Запустите **Apache** и **MySQL** в XAMPP Control Panel;
+3. Откройте [phpMyAdmin](http://localhost/phpmyadmin) и создайте базу данных
+   `konferencii_rf` (UTF-8);
+4. Откройте в браузере <http://localhost/Rf/> — сайт работает через PHP и
+   подключается к базе данных.
 
 ## Стек
 
 - HTML5
 - CSS3 (Flexbox, Grid, media queries, CSS-переменные)
 - Ванильный JavaScript (без библиотек и фреймворков)
+- PHP 8+ (mysqli)
 
 © 2026 Конференции.РФ. Учебный проект.
