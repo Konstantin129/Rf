@@ -41,20 +41,8 @@ Rf/
 │   └── style.css   — стили сайта
 ├── js/
 │   └── script.js   — скрипты (модуль 2)
-├── screenshots/
-│   └── site.png    — скриншот работающего сайта
 └── README.md
 ```
-
-## Как запустить сайт (XAMPP)
-
-1. Скачайте репозиторий (кнопка **Code → Download ZIP**) и распакуйте папку `Rf`
-   в `C:\xampp\htdocs\Rf`;
-2. Запустите **XAMPP Control Panel** и включите **Apache**;
-3. Откройте в браузере <http://localhost/Rf/> — сайт работает через PHP:
-   шапка и подвал подтягиваются из `config.php`.
-
-![Скриншот сайта](screenshots/site.png)
 
 ## Стек
 
