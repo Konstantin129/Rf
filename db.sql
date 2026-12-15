@@ -1,21 +1,11 @@
--- ============================================================
--- База данных «Конференции.РФ» — задание «Разработать БД»
--- СУБД: MySQL / MariaDB (XAMPP)
--- ============================================================
-
 CREATE DATABASE IF NOT EXISTS konferencii_rf
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
 USE konferencii_rf;
-
 DROP TABLE IF EXISTS reviews;
 DROP TABLE IF EXISTS requests;
 DROP TABLE IF EXISTS rooms;
 DROP TABLE IF EXISTS users;
 
--- ------------------------------------------------------------
--- users — пользователи портала
--- ------------------------------------------------------------
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   login VARCHAR(100) NOT NULL UNIQUE,
@@ -27,9 +17,6 @@ CREATE TABLE users (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- rooms — помещения для конференций
--- ------------------------------------------------------------
 CREATE TABLE rooms (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(120) NOT NULL UNIQUE,
@@ -38,11 +25,6 @@ CREATE TABLE rooms (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- requests — заявки на бронирование помещения
--- user_id → users.id
--- room_id → rooms.id
--- ------------------------------------------------------------
 CREATE TABLE requests (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
@@ -55,11 +37,6 @@ CREATE TABLE requests (
   CONSTRAINT fk_requests_room FOREIGN KEY (room_id) REFERENCES rooms (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- reviews — отзывы пользователей о заявках
--- request_id → requests.id
--- user_id    → users.id
--- ------------------------------------------------------------
 CREATE TABLE reviews (
   id INT AUTO_INCREMENT PRIMARY KEY,
   request_id INT NOT NULL,
@@ -70,9 +47,6 @@ CREATE TABLE reviews (
   CONSTRAINT fk_reviews_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Небольшой набор помещений (для работы приложения)
--- ------------------------------------------------------------
 INSERT INTO rooms (name, description, capacity) VALUES
 ('Аудитория 101', 'Лекционный зал с проектором', 80),
 ('Коворкинг «Цифра»', 'Пространство для работы в группах', 30),

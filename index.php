@@ -11,11 +11,8 @@ require_once 'config.php';
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
   <?php echo $header; ?>
-
   <main>
-    <!-- Первый экран (Hero) -->
     <section class="hero" id="hero">
       <div class="container hero-inner">
         <p class="eyebrow hero-eyebrow">Ежегодная встреча специалистов</p>
@@ -27,8 +24,6 @@ require_once 'config.php';
         <a href="#apply" class="btn btn-light hero-btn">Подать заявку</a>
       </div>
     </section>
-
-    <!-- Секция «О мероприятии» -->
     <section class="section about" id="about">
       <div class="container">
         <p class="eyebrow">О мероприятии</p>
@@ -37,7 +32,6 @@ require_once 'config.php';
           Один день лекций, практических выступлений и знакомств.
           Для начинающих специалистов и тех, кто уже работает в&nbsp;IT.
         </p>
-
         <div class="cards">
           <article class="card">
             <span class="card-num">01</span>
@@ -57,13 +51,10 @@ require_once 'config.php';
         </div>
       </div>
     </section>
-
-    <!-- Секция «Программа дня» -->
     <section class="section program" id="program">
       <div class="container">
         <p class="eyebrow">Расписание</p>
         <h2 class="section-title">Программа дня</h2>
-
         <ul class="schedule">
           <li class="schedule-item">
             <time class="schedule-time" datetime="10:00">10:00</time>
@@ -89,8 +80,6 @@ require_once 'config.php';
         </ul>
       </div>
     </section>
-
-    <!-- Секция «Заявка» -->
     <section class="section apply" id="apply">
       <div class="container apply-inner">
         <div class="apply-info">
@@ -101,7 +90,6 @@ require_once 'config.php';
             принять участие в конференции.
           </p>
         </div>
-
         <form class="form-card" id="apply-form" novalidate>
           <div class="field">
             <label class="field-label" for="name">Ваше имя</label>
@@ -109,14 +97,12 @@ require_once 'config.php';
                    placeholder="Например, Анна Иванова" autocomplete="name">
             <span class="field-error" id="name-error"></span>
           </div>
-
           <div class="field">
             <label class="field-label" for="email">Электронная почта</label>
             <input class="field-input" type="email" id="email" name="email"
                    placeholder="name@example.com" autocomplete="email">
             <span class="field-error" id="email-error"></span>
           </div>
-
           <div class="field">
             <label class="field-label" for="format">Формат участия</label>
             <select class="field-input" id="format" name="format">
@@ -127,25 +113,19 @@ require_once 'config.php';
             </select>
             <span class="field-error" id="format-error"></span>
           </div>
-
           <div class="field">
             <label class="field-label" for="comment">Комментарий</label>
             <textarea class="field-input field-textarea" id="comment" name="comment"
                       placeholder="Что вам интересно узнать?" rows="4"></textarea>
             <span class="field-error" id="comment-error"></span>
           </div>
-
           <button type="submit" class="btn btn-primary form-btn">Отправить заявку</button>
-
           <p class="form-note">Учебный пример: данные формы пока никуда не отправляются.</p>
         </form>
       </div>
     </section>
   </main>
-
   <?php echo $footer; ?>
-
-  <!-- Модальное окно подтверждения отправки заявки (модуль 2) -->
   <div class="modal-overlay" id="confirm-modal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
       <h3 class="modal-title" id="confirm-title">Подтвердите отправку заявки</h3>
@@ -157,8 +137,6 @@ require_once 'config.php';
       </div>
     </div>
   </div>
-
-  <!-- Модальное окно успешной отправки -->
   <div class="modal-overlay" id="success-modal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="success-title">
       <h3 class="modal-title" id="success-title">Заявка отправлена!</h3>
@@ -168,7 +146,6 @@ require_once 'config.php';
       </div>
     </div>
   </div>
-
   <script src="js/script.js"></script>
 </body>
 </html>

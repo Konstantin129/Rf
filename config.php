@@ -1,13 +1,18 @@
 <?php
-/* ============================================================
-   config.php — общие настройки сайта «Конференции.РФ»
-   Шапка и подвал вынесены в переменные $header и $footer,
-   подключаются в другие PHP-файлы через require_once.
-   ============================================================ */
+$dbHost = 'localhost';
+$dbUser = 'root';
+$dbPass = '';
+$dbName = 'konferencii_rf';
 
-// ---------- Шапка сайта (переменная $header) ----------
+$connection = mysqli_connect($dbHost, $dbUser, $dbPass, $dbName);
+
+if (!$connection) {
+    die('Ошибка подключения к базе данных: ' . mysqli_connect_error());
+}
+
+mysqli_set_charset($connection, 'utf8mb4');
+
 $header = <<<HTML
-<!-- Шапка сайта -->
   <header class="header">
     <div class="container header-inner">
       <a href="#hero" class="logo">Конференции<span>.РФ</span></a>
@@ -20,7 +25,6 @@ $header = <<<HTML
         </ul>
       </nav>
 
-      <!-- Кнопка бургер-меню (для мобильных) -->
       <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
         <span class="burger-line"></span>
         <span class="burger-line"></span>
@@ -30,9 +34,7 @@ $header = <<<HTML
   </header>
 HTML;
 
-// ---------- Подвал сайта (переменная $footer) ----------
 $footer = <<<HTML
-<!-- Футер -->
   <footer class="footer">
     <div class="container footer-inner">
       <a href="#hero" class="logo logo-footer">Конференции<span>.РФ</span></a>
