@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ER-диаграмма — Конференции.РФ</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #f7f9fc; padding: 40px; color: #0f1b2d; }
+    h1 { margin-bottom: 6px; }
+    .sub { color: #5b6572; margin-bottom: 30px; }
+    .tables { display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-start; }
+    table { border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(15,27,45,.1); min-width: 300px; }
+    caption { background: #0f1b2d; color: #fff; font-weight: 800; padding: 10px 14px; text-align: left; font-size: 1.1rem; }
+    th, td { padding: 6px 12px; text-align: left; border-bottom: 1px solid #e4e9f0; font-size: .9rem; }
+    th { width: 130px; color: #5b6572; font-weight: 600; }
+    .pk { color: #0f1b2d; font-weight: 700; }
+    .fk { color: #ff7a2f; font-weight: 700; }
+    .relations { margin-top: 30px; background: #fff; border: 1px solid #e4e9f0; border-radius: 12px; padding: 18px 22px; max-width: 860px; }
+    .relations h2 { font-size: 1.1rem; margin-bottom: 8px; }
+    .relations li { margin: 4px 0; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <h1>ER-диаграмма «Конференции.РФ»</h1>
+  <p class="sub">База данных: konferencii_rf · 4 таблицы · связи 1:N</p>
+
+  <div class="tables">
+    <table>
+      <caption>users</caption>
+      <tr><th>id</th><td class="pk">INT (PK)</td></tr>
+      <tr><th>login</th><td>VARCHAR(100) UNIQUE</td></tr>
+      <tr><th>password</th><td>VARCHAR(255)</td></tr>
+      <tr><th>fullname</th><td>VARCHAR(255)</td></tr>
+      <tr><th>phone</th><td>VARCHAR(30)</td></tr>
+      <tr><th>email</th><td>VARCHAR(150)</td></tr>
+      <tr><th>is_admin</th><td>TINYINT(1)</td></tr>
+    </table>
+
+    <table>
+      <caption>rooms</caption>
+      <tr><th>id</th><td class="pk">INT (PK)</td></tr>
+      <tr><th>name</th><td>VARCHAR(120) UNIQUE</td></tr>
+      <tr><th>description</th><td>VARCHAR(255)</td></tr>
+      <tr><th>capacity</th><td>INT</td></tr>
+    </table>
+
+    <table>
+      <caption>requests</caption>
+      <tr><th>id</th><td class="pk">INT (PK)</td></tr>
+      <tr><th>user_id</th><td class="fk">INT (FK → users.id)</td></tr>
+      <tr><th>room_id</th><td class="fk">INT (FK → rooms.id)</td></tr>
+      <tr><th>start_date</th><td>VARCHAR(30)</td></tr>
+      <tr><th>payment</th><td>VARCHAR(80)</td></tr>
+      <tr><th>status</th><td>VARCHAR(80)</td></tr>
+    </table>
+
+    <table>
+      <caption>reviews</caption>
+      <tr><th>id</th><td class="pk">INT (PK)</td></tr>
+      <tr><th>request_id</th><td class="fk">INT (FK → requests.id)</td></tr>
+      <tr><th>user_id</th><td class="fk">INT (FK → users.id)</td></tr>
+      <tr><th>review</th><td>TEXT</td></tr>
+    </table>
+  </div>
+
+  <div class="relations">
+    <h2>Связи (1 : N)</h2>
+    <ul>
+      <li>users.id ─── requests.user_id (один пользователь — много заявок)</li>
+      <li>rooms.id ─── requests.room_id (одно помещение — много заявок)</li>
+      <li>requests.id ─── reviews.request_id (одна заявка — много отзывов)</li>
+      <li>users.id ─── reviews.user_id (один пользователь — много отзывов)</li>
+    </ul>
+  </div>
+</body>
+</html>
